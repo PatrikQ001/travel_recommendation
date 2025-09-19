@@ -1,0 +1,158 @@
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: sans-serif;
+  color: #fff;
+  background-image: url('MachuPicchu.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  pointer-events: none;
+  z-index: -1;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 16px;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+nav a:hover { background: rgba(255,255,255,0.12); }
+
+#search-field {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  outline: none;
+}
+#search-field::placeholder { color: #ddd; }
+
+#search-button, #reset-button, #close-button, button[type="submit"] {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  cursor: pointer;
+}
+#search-button:hover, #reset-button:hover, #close-button:hover, button[type="submit"]:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+#dropdown {
+  display: none;
+  position: absolute;
+  top: 58px;
+  left: 16px;
+  right: 16px;
+  max-height: 60vh;
+  overflow: auto;
+  z-index: 20;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.65);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+#dropdown .dropdown-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+#resultContainer { padding: 14px; }
+#resultContainer .title { margin: 12px 0 6px; }
+#resultContainer .search-img {
+  width: 100%;
+  max-width: 520px;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+#resultContainer .description { max-width: 60ch; }
+
+#home, #about, #contact {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+#home > *, #about > *, #contact > * {
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 18px;
+  padding: 18px 22px;
+  backdrop-filter: blur(4px);
+}
+
+#home h1, #about h1, #contact h1 {
+  font-size: clamp(28px, 5vw, 54px);
+  line-height: 1.1;
+  margin: 0 0 10px 0;
+}
+#home p, #about p, #contact p, label, input, textarea {
+  font-size: clamp(14px, 1.8vw, 18px);
+}
+
+#home button {
+  margin-top: 12px;
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  cursor: pointer;
+}
+#home button:hover { background: rgba(255,255,255,0.25); }
+
+form {
+  display: grid;
+  gap: 10px;
+  width: min(680px, 92vw);
+}
+input[type="text"], input[type="email"], textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  outline: none;
+}
+textarea { resize: vertical; }
